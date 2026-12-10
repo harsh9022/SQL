@@ -83,3 +83,69 @@ MODIFY FirstName VARCHAR(50) NOT NULL;
 
 ALTER TABLE Customers
 ADD CONSTRAINT uq_Email UNIQUE (Email);
+
+SHOW DATABASES;
+
+USE bankingdb;
+
+ALTER TABLE Accounts
+ADD CONSTRAINT fk_accounts_customer
+FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID);
+
+ALTER TABLE Accounts
+ADD CONSTRAINT fk_accounts_branch
+FOREIGN KEY (BranchID) REFERENCES Branches(BranchID);
+
+DESCRIBE Accounts;
+DESCRIBE Branches;
+
+ALTER TABLE Accounts ADD COLUMN BranchID INT;
+
+ALTER TABLE Accounts
+ADD CONSTRAINT fk_accounts_branch
+FOREIGN KEY (BranchID) REFERENCES Branches(BranchID);
+
+ALTER TABLE Branches
+ADD PRIMARY KEY (BranchID);
+
+ALTER TABLE Accounts
+ADD CONSTRAINT fk_accounts_branch
+FOREIGN KEY (BranchID) REFERENCES Branches(BranchID);
+
+ALTER TABLE Transactions
+ADD CONSTRAINT fk_transactions_account
+FOREIGN KEY (AccountID) REFERENCES Accounts(AccountID);
+
+DESCRIBE Transactions;
+DESCRIBE Accounts;
+DESCRIBE Loans;
+
+ALTER TABLE Transactions
+ADD CONSTRAINT fk_transactions_account
+FOREIGN KEY (AccountID) REFERENCES Accounts(AccountID);
+
+ALTER TABLE Transactions
+ADD COLUMN AccountID INT;
+
+ALTER TABLE Transactions
+ADD CONSTRAINT fk_transactions_account
+FOREIGN KEY (AccountID) REFERENCES Accounts(AccountID);
+
+ALTER TABLE Accounts
+ADD PRIMARY KEY (AccountID);
+
+ALTER TABLE Transactions
+ADD CONSTRAINT fk_transactions_account
+FOREIGN KEY (AccountID) REFERENCES Accounts(AccountID);
+
+ALTER TABLE Loans
+ADD CONSTRAINT fk_loans_customer
+FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID);
+
+ALTER TABLE Loans
+ADD COLUMN CustomerID INT;
+
+ALTER TABLE Loans
+ADD CONSTRAINT fk_loans_customer
+FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID);
+
