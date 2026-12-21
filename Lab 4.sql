@@ -310,3 +310,174 @@ WHERE AccountID = 202;
 
 SELECT * FROM Transactions;
 SELECT * FROM Accounts;
+
+use bankingdb;
+
+select * from customers;
+
+select Firstname, Lastname, Email, Phone
+From customers;
+
+select * from Accounts;
+
+select AccountID, AccountType, Balance
+from Accounts;
+
+select * from Accounts
+Where AccountType = 'Savings';
+
+select * from Accounts
+Where Balance > 25000;
+
+use bankingdb;
+
+SELECT * FROM transactions LIMIT 0, 1000;
+
+SELECT * FROM transactions
+WHERE Amount BETWEEN 5000 AND 20000
+LIMIT 0, 1000;
+
+select * from customers;
+
+select * from Customers
+where CustomerID IN (101,102,103);
+
+select * from customers
+where FirstName like 'R%';
+
+select * from Accounts;
+
+select * from Accounts
+Where AccountType = 'current';
+
+select * from Accounts
+where Balance < 15000;
+
+SELECT * FROM transactions LIMIT 0, 1000;
+
+select * from transactions
+WHERE Amount BETWEEN 1000 AND 10000
+Limit 0, 1000;
+
+select * from customers;
+
+select * from customers
+where CustomerID in (104,105);
+
+select * from customers
+where LastName like 'S%';
+
+select * from Customers
+ORDER BY FirstName ASC;
+
+select * from Accounts;
+
+select * from Accounts
+ORDER BY Balance DESC;
+
+select DISTINCT AccountType
+from Accounts;
+
+select * from Accounts
+ORDER BY Balance DESC limit 3;
+
+SELECT * FROM transactions LIMIT 0, 1000;
+
+Select * from Transactions 
+limit 5 OFFSET 2 ;
+
+SELECT * FROM customers;
+
+SELECT * FROM customers
+ORDER BY LastName ASC;
+
+SELECT * FROM transactions LIMIT 0, 1000;
+
+SELECT * FROM transactions
+ORDER BY Amount DESC
+LIMIT 5;
+
+SELECT DISTINCT TransactionType
+FROM transactions;
+
+SELECT * FROM transactions
+LIMIT 4 OFFSET 3;
+
+use bankingDB;
+
+SELECT * FROM Customers;
+
+SELECT * FROM Customers
+WHERE Phone IS NULL;
+
+SELECT * FROM Customers
+WHERE Email IS NOT NULL;
+
+
+select * from accounts;
+
+select * from accounts
+where Balance is not null;
+
+select accountid,
+ balance,
+ case
+     when balance >= 50000 then 'pemium account'
+     when balance >= 25000 then 'standard account'
+     else 'basic account'
+ end as AccountCategory
+from accounts;
+
+DESCRIBE transactions;
+SELECT * FROM transactions LIMIT 5;
+
+SHOW COLUMNS FROM transactions;
+
+SELECT
+  transactionid,
+  accountid,
+  amount,
+  CASE
+    WHEN amount IS NULL THEN 'Unknown'
+    WHEN amount >= 50000 THEN 'High Transaction'
+    WHEN amount >= 10000 THEN 'Medium Transaction'
+    ELSE 'Low Transaction'
+  END AS TransactionCategory
+FROM transactions
+ORDER BY amount DESC
+LIMIT 0, 1000;
+
+select accountID, balance, rank() over( order by balance desc) as balancerank from accounts;
+
+SELECT TransactionID,
+       Amount,
+       SUM(Amount) OVER (ORDER BY TransactionDate) AS RunningTotal
+FROM Transactions;
+
+SELECT TransactionID,
+       Amount,
+       AVG(Amount) OVER () AS AverageTransaction
+FROM Transactions;
+
+SELECT CustomerID,
+       AccountID,
+       Balance,
+       RANK() OVER (ORDER BY Balance DESC) AS Balance_Rank
+FROM Accounts;
+
+SELECT AccountID,
+       CustomerID,
+       Balance,
+       SUM(Balance) OVER (ORDER BY AccountID) AS RunningBalanceTotal
+FROM Accounts;
+
+SELECT TransactionID,
+       AccountID,
+       TransactionDate,
+       Amount,
+       MAX(Amount) OVER () AS MaxTransactionAmount
+FROM Transactions;
+
+
+
+
