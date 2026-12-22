@@ -478,6 +478,127 @@ SELECT TransactionID,
        MAX(Amount) OVER () AS MaxTransactionAmount
 FROM Transactions;
 
+use bankingDB;
+show tables;
+
+select * from customers;
+
+select * from customers where FirstName like 'A%';
+
+select * from customers where Email like '%gmail%';
+
+select * from customers where LastName like '%kar%';
+
+select * from customers where FirstName like 'R%';
+
+select * from customers where email like '%yahoo%';
+
+select * from customers where phone like '%99%';
+
+SELECT *
+FROM Accounts
+WHERE AccountType IN ('Savings', 'Current');
+
+SELECT *
+FROM Transactions
+WHERE TransactionType IN ('Deposit', 'Withdrawal');
+
+SELECT *
+FROM Customers
+WHERE CustomerID IN (101,102,105);
+
+SELECT *
+FROM Accounts
+WHERE AccountType IN ('Salary', 'Savings');
+
+SELECT *
+FROM Transactions
+WHERE TransactionType IN ('Payment', 'Deposit');
+
+SELECT *
+FROM Customers
+WHERE CustomerID IN (103, 104);
+
+SELECT *
+FROM Accounts
+WHERE AccountID IN (1001, 1002, 1005);
+
+SELECT *
+FROM Customers
+ORDER BY LastName ASC;
+
+SELECT *
+FROM Accounts
+ORDER BY Balance DESC;
+
+SELECT *
+FROM Transactions
+ORDER BY TransactionDate DESC;
+
+SELECT *
+FROM Customers
+ORDER BY FirstName ASC;
+
+SELECT *
+FROM Accounts
+ORDER BY AccountType ASC;
+
+SELECT *
+FROM Transactions
+ORDER BY Amount DESC;
+
+SELECT *
+FROM Customers
+ORDER BY DateOfBirth ASC;
+
+SELECT *
+FROM Accounts
+ORDER BY Balance DESC
+LIMIT 5;
+
+SELECT *
+FROM Customers
+LIMIT 3;
+
+SELECT *
+FROM Transactions
+LIMIT 5 OFFSET 3;
+
+SELECT *
+FROM Transactions
+ORDER BY Amount DESC
+LIMIT 3;
+
+SELECT *
+FROM Customers
+LIMIT 4;
+
+SELECT *
+FROM Accounts
+ORDER BY AccountID ASC
+LIMIT 3 OFFSET 2;
+
+SELECT *
+FROM Transactions
+ORDER BY TransactionDate DESC
+LIMIT 5;
+
+
+SELECT *
+FROM Accounts
+WHERE AccountType = 'Savings'
+ORDER BY Balance DESC;
+
+SELECT *
+FROM Customers
+WHERE FirstName LIKE 'S%'
+LIMIT 5;
+
+SELECT *
+FROM Transactions
+WHERE TransactionType IN ('Deposit','Withdrawal')
+ORDER BY TransactionDate DESC;
+
 
 
 
