@@ -599,6 +599,106 @@ FROM Transactions
 WHERE TransactionType IN ('Deposit','Withdrawal')
 ORDER BY TransactionDate DESC;
 
+use bankingDB;
+show tables;
 
+select * from customers;
 
+select FirstName, UPPER(FirstName) as UpperCaseName from customers;
 
+select FirstName, LOWER(FirstName) as LowerCaseName from customers;
+
+select FirstName, Length(FirstName) as NameLength From customers;
+
+select FirstName, LEFT(FirstName,3) as Initials from customers;
+
+select CONCAT(FirstName,'  ',LastName) as FullName from customers;
+
+select ROUNd(1256.75) as Rounded_Value;
+select CEIL(1256.25) as ceiling_value;
+select FLOOR(1256.75) as Floor_Value;
+
+SELECT ABS(-2500) AS Absolute_Value;
+
+SELECT MOD(25,4) AS Remainder;
+
+select * from customers;
+
+SELECT CURDATE(); 
+
+SELECT NOW();
+
+SELECT
+CustomerID,
+YEAR(DateOfBirth) AS BirthYear
+FROM customers;
+
+SELECT
+CustomerID,
+MONTH(DateOfBirth) AS BirthMonth
+FROM customers;
+
+SELECT
+CustomerID,
+DATEDIFF(CURDATE(),DateOfBirth) AS Days
+FROM customers;
+
+SELECT
+    FirstName,
+    DateOfBirth,
+    IF(YEAR(DateOfBirth) <= 1995,
+       'Adult',
+       'Young') AS Category
+FROM Customers;
+
+SELECT
+    FirstName,
+    IFNULL(Phone, 'Not Available') AS PhoneNumber
+FROM Customers;
+
+SELECT GREATEST(
+'2000-09-20',
+'1995-06-18',
+'1997-09-12',
+'1993-11-25'
+) AS LatestBirthDate;
+
+SELECT LEAST(
+'2000-09-20',
+'1995-06-18',
+'1997-09-12',
+'1993-11-25'
+) AS EarliestBirthDate;
+
+SELECT
+    FirstName,
+    NULLIF(FirstName,'Priya') AS Result
+FROM Customers;
+
+SELECT SUM(Balance) as total_balance
+FROM Accounts;
+
+SELECT AVG(Balance) AS average_balance
+FROM Accounts;
+
+SELECT MAX(Balance) AS highest_balance
+FROM Accounts;
+
+SELECT MIN(Balance) AS lowest_balance
+FROM Accounts;
+
+SELECT COUNT(*) AS total_accounts
+FROM Accounts;
+
+SELECT 
+    AccountType,
+    SUM(Balance) AS TotalBalance
+FROM Accounts
+GROUP BY AccountType;
+
+SELECT
+    AccountType,
+    SUM(Balance) AS TotalBalance
+FROM Accounts
+GROUP BY AccountType
+HAVING SUM(Balance) > 25000;
